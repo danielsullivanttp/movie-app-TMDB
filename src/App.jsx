@@ -1,27 +1,34 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import MovieCard from "./components/MovieCard"
-import './App.css'
+import { useState } from "react";
+import reactLogo from "./assets/react.svg";
+import viteLogo from "./assets/vite.svg";
+import heroImg from "./assets/hero.png";
+import MovieCard from "./components/MovieCard";
+import "./App.css";
 
-
-const myKeyDS = import.meta.env.VITE_TMDB_KEY
 console.log(myKeyDS);
 
-const fakeMovie = { poster: <img src="https://image.tmdb.org/t/p/w500//jSziioSwPVrOy9Yow3XhWIBDjq1.jpg"></img>, title: "Fight Club",
-  rating: "R", 
-}
-
-
+const fakeMovies = [
+  {
+    id: 1,
+    poster_path: (
+      <img src="https://image.tmdb.org/t/p/w500//jSziioSwPVrOy9Yow3XhWIBDjq1.jpg"></img>
+    ),
+    title: "Fight Club",
+    rating: "R",
+  },
+  {
+    id: 2,
+    poster_path: (<img src="https://thfvnext.bing.com/th/id/R.09310eee42a8629524c4c59c32da9af1?rik=wqmVgNiYYokQQw&riu=http%3a%2f%2fwww.movieartarena.com%2fimgs%2fsotla.jpg&ehk=hEiyeIJ%2fPJbg%2bOQfxKHjsP%2f9rtRJRwyom9Q2c%2bLuDGI%3d&risl=&pid=ImgRaw&r=0"></img>), 
+    title: "Silence of the lambs",
+    rating: "R",
+  },
+];
+      
 function App() {
-  return (
-    <MovieCard movie={fakeMovie}></MovieCard>
-  )
+
+  
 }
-
-
-  /*const [count, setCount] = useState(0)
+/*const [count, setCount] = useState(0)
 
   return (
     <>
@@ -135,4 +142,4 @@ function App() {
   )
 }*/
 
-export default App
+export default App;
