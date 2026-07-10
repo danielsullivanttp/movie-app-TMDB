@@ -1,18 +1,16 @@
-import {useState, useEffect} from 'react';
-import MovieCard from '../components/MovieCard'
+import { useState, useEffect } from "react";
+import MovieCard from "../components/MovieCard";
 
-function Home(){
-const [movies, setMovies] = useState([]);
-const [loading, setLoading] = useState(true);
-const [error, setError] = useState(null);
+function Home( { toggleFavorite, isFavorite } ) {
+  const [movies, setMovies] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
+  useEffect(() => {
+    const myKeyDS = import.meta.env.VITE_TMDB_KEY;
+    const url = `https://api.themoviedb.org/3/movie/popular?api_key=${myKeyDS}`;
 
-  
-useEffect(() => {
-   const myKeyDS = import.meta.env.VITE_TMDB_KEY;
-   const url = `https://api.themoviedb.org/3/movie/popular?api_key=${myKeyDS}`;
-   
-   async function loadMovies() {      
+    async function loadMovies() {
       try {
         const response = await fetch(url);
 
@@ -42,20 +40,17 @@ useEffect(() => {
 
   return (
     <div>
-  <h1>Movie App</h1>
-    <div className="grid">
-      {movies.map((movie) => (
-        <MovieCard key={movie.id} movie={movie} />
-      ))}
-    </div>
+      <h1>Movie App</h1>
+      <div className="grid">
+        {movies.map((movie, ) => (
+          <MovieCard key={movie.id} movie={movie} toggleFavorite={toggleFavorite} isFavorite={isFavorite}  />
+        ))}
+      </div>
     </div>
   );
 }
 
 export default Home;
-
-
-
 
 /*
 function Home(props) {
