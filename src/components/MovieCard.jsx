@@ -1,5 +1,15 @@
-export default function MovieCard(props) {
+import {Link} from "react-router-dom"
+
+function MovieCard({movie}) {
     return (
-        <div className="movie-card">Poster: {props.movie.poster} - Title: {props.movie.title} - Rating: {props.movie.rating} </div>
+        <Link to={`/movie/${movie.id}`} className="movie-card">
+            <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+                 alt={movie.title}
+            />
+            <h3>{movie.title}</h3>
+            <p>{movie.vote_average}</p>
+        </Link>
     )
 }
+
+export default MovieCard
